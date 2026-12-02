@@ -455,6 +455,18 @@ a.history-btn:hover{text-decoration:none}
 .kb-focus{margin:-13px -14px 2px;padding:7px 14px;background:linear-gradient(90deg,#ffd84d,#ffb020);color:#1a1400;font-size:12px;font-weight:950;letter-spacing:.1em;text-align:center}
 .kb-focus-row td{background:#2a241033}
 .kb-focus-mini{color:#ffd84d;font-weight:900}
+
+/* Evolucion semanal / mensual */
+.kb-evo{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}
+.kb-evo-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.kb-evo-head .history-btn{height:38px;font-size:11px}
+#kbEvoBody{margin-top:12px}
+.kb-evo-note{color:var(--muted);font-size:11px;margin-bottom:8px}
+.kb-evo-table td.kb-evo-cell{font-variant-numeric:tabular-nums;font-weight:800}
+.kb-evo-cell.in{color:#7ff5b7;background:#123a2955}
+.kb-evo-cell.off{color:#ffe680;background:#3c331455}
+.kb-trend{font-size:11px;font-weight:900;color:var(--muted)}
+.kb-trend.up{color:var(--green)}.kb-trend.down{color:var(--red)}
 </style>
 </head>
 <body>
@@ -484,6 +496,7 @@ a.history-btn:hover{text-decoration:none}
 <div class="kb-filters"><span class="kb-oplabel">OPERADOR LOGÍSTICO</span><div class="kb-seg" id="kbOps"></div><div class="kb-cats" id="kbCats"></div><span class="kb-period" id="kbPeriod"></span></div>
 <div class="kb-summary" id="kbSummary"></div>
 <div id="kbMain"></div>
+<div class="kb-evo" id="kbEvo"><div class="kb-evo-head"><button type="button" class="history-btn ghost" id="kbEvoToggle">📈 VER EVOLUCIÓN POR SEMANA / MES</button><div class="kb-seg" id="kbEvoMode" hidden><button type="button" data-mode="week" class="active">POR SEMANA</button><button type="button" data-mode="month">POR MES</button></div></div><div id="kbEvoBody" hidden></div></div>
 <div class="kb-section">HISTORIAL DE ACTUALIZACIONES (BASE DE DATOS)</div>
 <div class="kb-hist" id="kbHist"></div>
 </div></div>
@@ -697,8 +710,20 @@ function parseWorkbook(wb){
   if(lastDayCol!==undefined){const k=weekCols.findIndex((w,ix)=>weekDays[ix].includes(lastDayCol));if(k>=0&&num(r[weekCols[k]])){weekly=r[weekCols[k]];week=String(head[weekCols[k]]).trim()}else if(k>0){for(let x=k-1;x>=0;x--){if(num(r[weekCols[x]])){weekly=r[weekCols[x]];week=String(head[weekCols[x]]).trim();break}}}}
   else weekCols.forEach(j=>{if(num(r[j])){weekly=r[j];week=String(head[j]).trim()}});
   const mtdCol=monthCols.find(j=>num(r[j]));
-  out.push({operator:cur,category:String(r[1]||'').trim(),name:String(r[2]).trim(),target:r[5],trigger:r[7],daily:lastD?lastD.v:null,dailyDate:lastD?lastD.d:'',weekly,week,monthly:monthCols.length?(mtdCol!==undefined?r[mtdCol]:null):(num(r[43])?r[43]:(num(r[8])?r[8]:null)),series})}
+  const weeks=weekCols.map(j=>({w:String(head[j]).trim(),v:num(r[j])?r[j]:null}));
+  out.push({operator:cur,category:String(r[1]||'').trim(),name:String(r[2]).trim(),target:r[5],trigger:r[7],daily:lastD?lastD.v:null,dailyDate:lastD?lastD.d:'',weekly,week,weeks,monthly:monthCols.length?(mtdCol!==undefined?r[mtdCol]:null):(num(r[43])?r[43]:(num(r[8])?r[8]:null)),series})}
  if(!out.length)throw new Error('No se encontraron KPIs en la hoja "'+sheetName+'". Revisá que el Excel mantenga el formato (operador en col. A, indicador en col. C, objetivo en col. F).');
+ /* Historial mensual: valor MTD/mensual de cada hoja de mes del libro */
+ const curIdx=MONTHS.indexOf(String(sheetName).trim().toUpperCase().replace('SETIEMBRE','SEPTIEMBRE'));
+ const keyOf=(o,n)=>String(o).trim().toUpperCase()+'|'+String(n).trim().toUpperCase();
+ const hist={};
+ wb.SheetNames.forEach(sn=>{const mi=MONTHS.findIndex(m=>String(sn).trim().toUpperCase().replace('SETIEMBRE','SEPTIEMBRE')===m);if(mi<0)return;
+  try{const rr=XLSX.utils.sheet_to_json(wb.Sheets[sn],{header:1,defval:''});let h=-1;for(let i=0;i<Math.min(rr.length,20);i++){if((rr[i]||[]).some(v=>/^(OBJETIVO|INDICADOR|GATILLO)$/i.test(String(v).trim()))){h=i;break}}if(h<0)h=3;
+   const hd=rr[h]||[],mc=hd.map((v,j)=>/^MTD$|MENSUAL|ACUMULADO|TOTAL MES/i.test(String(v).trim())?j:-1).filter(j=>j>=0);let c='';
+   for(let i=h+1;i<rr.length;i++){const r=rr[i];if(!r)continue;if(r[0])c=String(r[0]).trim();if(!r[2]||!c)continue;const col=mc.find(j=>num(r[j]));const v=mc.length?(col!==undefined?r[col]:null):(num(r[43])?r[43]:(num(r[8])?r[8]:null));(hist[keyOf(c,r[2])]=hist[keyOf(c,r[2])]||[]).push({mi,v:num(v)?v:null})}
+  }catch(e){}});
+ const ord=mi=>curIdx<0?mi:((mi-curIdx-1+24)%12);
+ out.forEach(k=>{const h=(hist[keyOf(k.operator,k.name)]||[]).filter((x,i,a)=>a.findIndex(y=>y.mi===x.mi)===i).sort((a,b)=>ord(a.mi)-ord(b.mi));k.months=h.map(x=>({m:MONTHS[x.mi].slice(0,3),v:x.v}))});
  return{kpis:out,sheet:sheetName}
 }
 function bufferToData(buf){
@@ -709,7 +734,7 @@ function bufferToData(buf){
  let j;try{j=JSON.parse(txt)}catch(e){throw new Error('El link no devolvió un Excel válido.')}
  if(j&&j.$content)return parseWorkbook(XLSX.read(j.$content,{type:'base64',cellDates:true}));
  const arr=Array.isArray(j)?j:(j.kpis||j.value||j.rows);
- if(Array.isArray(arr)&&arr.length)return{kpis:arr.map(x=>({operator:x.operator||x.Operador||x.OL,category:x.category||x.Categoria||'',name:x.name||x.Indicador||x.KPI,target:+(x.target??x.Objetivo),trigger:+(x.trigger??x.Disparador),daily:x.daily??null,dailyDate:x.dailyDate||'',weekly:x.weekly??null,week:x.week||'',monthly:x.monthly??x.Mensual??null,series:x.series||[]})).filter(x=>x.name&&x.operator),sheet:'JSON'};
+ if(Array.isArray(arr)&&arr.length)return{kpis:arr.map(x=>({operator:x.operator||x.Operador||x.OL,category:x.category||x.Categoria||'',name:x.name||x.Indicador||x.KPI,target:+(x.target??x.Objetivo),trigger:+(x.trigger??x.Disparador),daily:x.daily??null,dailyDate:x.dailyDate||'',weekly:x.weekly??null,week:x.week||'',monthly:x.monthly??x.Mensual??null,series:x.series||[],weeks:x.weeks||[],months:x.months||[]})).filter(x=>x.name&&x.operator),sheet:'JSON'};
  throw new Error('El JSON recibido no tiene filas de KPIs.');
 }
 function resolveUrl(u){try{const url=new URL(u.trim());{const g=url.pathname.match(/\/spreadsheets\/d\/([a-zA-Z0-9_-]{20,})/);if(/docs\.google\.com$/i.test(url.hostname)&&g)return 'https://docs.google.com/spreadsheets/d/'+g[1]+'/export?format=xlsx'}if(/sharepoint\.com$/i.test(url.hostname)){const sd=url.searchParams.get('sourcedoc');if(sd&&/_layouts/i.test(url.pathname)){const guid=sd.replace(/[{}]/g,'');const m=url.pathname.match(/^(.*?)\/_layouts\//i);const base=(m?m[1]:'').replace(/^\/:[a-z]:\/[a-z]/i,'');return url.origin+base+'/_layouts/15/download.aspx?UniqueId='+guid}if(/^\/:[a-z]:\//i.test(url.pathname)){url.searchParams.set('download','1');return url.toString()}}return url.toString()}catch(e){return u}}
@@ -764,8 +789,24 @@ function render(){
  ].map(([l,v,c,t])=>`<div class="kb-tile"><small>${l}</small><b>${v}</b>${c?`<span class="kb-tag ${c}">${t} ${list.length?Math.round(v/list.length*100):0}% del total</span>`:`<span class="kb-tag na">${measured} de ${list.length} medidos</span>`}</div>`).join('');
  window.__kpiSummary={why5:cnt('bad'),off:cnt('warn')+cnt('bad'),green:cnt('ok'),na:cnt('na'),why5Names:list.filter(k=>status(k)==='bad').map(k=>k.name)};state.shown=list;
  $('kbMain').innerHTML=!list.length?'<div class="dash-empty">No hay KPIs para el filtro elegido. Presioná ACTUALIZAR KPIs para consultar el Excel.</div>':(state.op?cards(list):matrix(list));
- hist();
+ hist();renderEvo(list);
 }
+/* ---------- Evolucion semanal / mensual (vista de analisis, debajo del tablero) ---------- */
+let evoOpen=false,evoMode='week';
+function renderEvo(list){
+ const body=$('kbEvoBody');if(!body)return;$('kbEvoMode').hidden=!evoOpen;body.hidden=!evoOpen;$('kbEvoToggle').textContent=evoOpen?'✕ OCULTAR EVOLUCIÓN':'📈 VER EVOLUCIÓN POR SEMANA / MES';
+ document.querySelectorAll('#kbEvoMode button').forEach(b=>b.classList.toggle('active',b.dataset.mode===evoMode));
+ if(!evoOpen)return;
+ list=list||filtered();
+ const get=k=>evoMode==='week'?(k.weeks||[]).map(x=>({p:x.w,v:x.v})):(k.months||[]).map(x=>({p:x.m,v:x.v}));
+ const withData=list.filter(k=>get(k).length);
+ if(!withData.length){body.innerHTML='<div class="dash-empty">Todavía no hay datos '+(evoMode==='week'?'semanales':'mensuales')+' en la base. Presioná ACTUALIZAR KPIs para leer la planilla con la evolución.</div>';return}
+ const periods=[];withData.forEach(k=>get(k).forEach(x=>{if(!periods.includes(x.p))periods.push(x.p)}));
+ const trend=(k,arr)=>{const v=arr.filter(x=>num(x.v));if(v.length<2)return '<span class="kb-trend">—</span>';const a=v[v.length-2].v,b=v[v.length-1].v;if(a===b)return '<span class="kb-trend">= igual</span>';const better=lowerIsBetter(k)?b<a:b>a;return `<span class="kb-trend ${better?'up':'down'}">${better?'▲ mejora':'▼ empeora'}</span>`};
+ body.innerHTML=`<div class="kb-evo-note">${evoMode==='week'?'Resultado de cada semana del mes en curso ('+esc(state.snap&&state.snap.sheet||'')+')':'Resultado mensual (MTD) de cada hoja de mes de la planilla'} · color según el objetivo · la tendencia compara los dos últimos períodos con dato.</div><div class="kb-matrix-wrap"><table class="kb-matrix kb-evo-table"><thead><tr><th>INDICADOR</th><th>OBJETIVO</th>${periods.map(p=>`<th>${esc(p)}</th>`).join('')}<th>TENDENCIA</th></tr></thead><tbody>${withData.map(k=>{const arr=get(k);return `<tr${isFocus(k)?' class="kb-focus-row"':''}><td><small>${esc(k.category)} · ${esc(shortOp(k.operator))}${isFocus(k)?' · <span class="kb-focus-mini">★ FOCO DEL MES</span>':''}</small><b>${esc(k.name)}</b></td><td>${fmtV(k,k.target)}</td>${periods.map(p=>{const x=arr.find(y=>y.p===p);const v=x?x.v:null;const st=num(v)?(offTarget(k,v)?'off':'in'):'';return `<td class="kb-evo-cell ${st}" title="${esc(k.name+' · '+p+': '+fmtV(k,v))}">${fmtV(k,v)}</td>`}).join('')}<td>${trend(k,arr)}</td></tr>`}).join('')}</tbody></table></div>`;
+}
+$('kbEvoToggle').onclick=()=>{evoOpen=!evoOpen;renderEvo();if(evoOpen)setTimeout(()=>$('kbEvo').scrollIntoView({behavior:'smooth',block:'start'}),60)};
+$('kbEvoMode').onclick=e=>{const b=e.target.closest('[data-mode]');if(!b)return;evoMode=b.dataset.mode;renderEvo()};
 function actBtn(k,s,i){if(s!=='bad')return '';return `<div class="kb-reason"><b>¿POR QUÉ SE LEVANTA EL 5 POR QUÉ?</b>${esc(why5Reason(k))}</div><button type="button" class="kb-act warn" data-act="why5" data-i="${i}"><span>🔍 HACER 5 POR QUÉ</span><small>IR A GESTIÓN →</small></button>`}
 function cards(list){return '<div class="kb-grid">'+list.map((k,i)=>{const s=status(k),c=current(k);return `<div class="kb-kpi ${s}${isFocus(k)?' focus':''}">${isFocus(k)?'<div class="kb-focus">★ KPI FOCO DEL MES</div>':''}<div class="kb-kpi-top"><div><div class="kb-kpi-cat">${esc(k.category)} · ${esc(shortOp(k.operator))}</div><div class="kb-kpi-name">${esc(k.name)}</div></div><span class="kb-tag ${s}">${statusLabel(k,s)}</span></div><div class="kb-daily ${stv(k,k.daily)}"><small>DIARIO${k.dailyDate?' · '+esc(k.dailyDate):''}</small><b>${fmtV(k,k.daily)}</b></div><div class="kb-wm"><div class="${stv(k,k.weekly)}"><small>${esc(k.week||'SEMANAL')}</small><b>${fmtV(k,k.weekly)}</b></div><div class="${stv(k,k.monthly)}"><small>MENSUAL</small><b>${fmtV(k,k.monthly)}</b></div></div><div class="kb-kpi-meta"><span>Objetivo <b>${fmtV(k,k.target)}</b></span><span>Gatillo <b>${hasTrigger(k)?fmtV(k,k.trigger):'—'}${isCritical(k)?' · tarea crítica':''}</b></span><span>${lowerIsBetter(k)?'↓ menor es mejor':'↑ mayor es mejor'}</span></div>${actBtn(k,s,i)}${spark(k,i)}</div>`}).join('')+'</div>'}
 function spark(k,i){

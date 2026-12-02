@@ -449,6 +449,12 @@ a.history-btn:hover{text-decoration:none}
 /* Motivo del 5 por que en cada indicador */
 .kb-reason{background:#2a2410;border:1px solid #8c7425;border-radius:9px;padding:8px 10px;color:#ffe680;font-size:11px;line-height:1.45}
 .kb-reason b{display:block;font-size:9px;letter-spacing:.08em;color:#ffd84d;margin-bottom:3px}
+
+/* KPI foco del mes */
+.kb-kpi.focus{border:2px solid #ffd84d;box-shadow:0 0 0 1px #ffd84d33,0 0 22px #ffd84d26}
+.kb-focus{margin:-13px -14px 2px;padding:7px 14px;background:linear-gradient(90deg,#ffd84d,#ffb020);color:#1a1400;font-size:12px;font-weight:950;letter-spacing:.1em;text-align:center}
+.kb-focus-row td{background:#2a241033}
+.kb-focus-mini{color:#ffd84d;font-weight:900}
 </style>
 </head>
 <body>
@@ -652,6 +658,9 @@ function consistentOff(k){const d=lastDays(k);return d.length>=CONSIST&&d.every(
 function stv(k,c){if(!num(c)||(!num(k.target)&&!hasTrigger(k)))return 'na';if(pastTrigger(k,c))return 'bad';if(offTarget(k,c))return 'warn';return 'ok'}
 function status(k){const c=current(k).v;if(!num(c)||(!num(k.target)&&!hasTrigger(k)))return 'na';if(hasTrigger(k)){if(pastTrigger(k,c))return 'bad'}else if(offTarget(k,c)&&consistentOff(k))return 'bad';return offTarget(k,c)?'warn':'ok'}
 /* La unica tarea critica es Adherencia a refacturacion; el resto de los 5 por que se levantan por resultado consistente fuera de target */
+/* KPI foco del mes (se muestra primero y destacado) */
+const FOCUS_RE=/adherencia al radio/i;
+function isFocus(k){return FOCUS_RE.test(k.name||'')}
 function isCritical(k){return /refactur/i.test(k.name||'')}
 function why5Reason(k){const dir=lowerIsBetter(k)?'por encima':'por debajo';if(isCritical(k))return 'El resultado del día ('+fmtV(k,current(k).v)+') está '+dir+' del gatillo ('+fmtV(k,k.trigger)+') y es una tarea crítica.';if(hasTrigger(k))return 'Resultado consistente fuera de target: el resultado del día ('+fmtV(k,current(k).v)+') está '+dir+' del gatillo ('+fmtV(k,k.trigger)+').';const d=lastDays(k);return 'Resultado consistente fuera de target: '+d.length+' días seguidos fuera del objetivo de '+fmtV(k,k.target)+' ('+d.map(p=>p.d+': '+fmtV(k,p.v)).join(' · ')+').'}
 function statusLabel(k,s){const low=lowerIsBetter(k);if(s==='warn')return low?'▲ HOY SOBRE EL TARGET':'▲ HOY BAJO EL TARGET';if(s==='bad')return hasTrigger(k)?(low?'✕ HOY SOBRE EL GATILLO':'✕ HOY BAJO EL GATILLO'):'✕ '+CONSIST+' DÍAS FUERA DE TARGET';if(s==='ok')return '✓ HOY EN TARGET';return '– SIN DATO DEL DÍA'}
@@ -738,7 +747,7 @@ function msg(type,html){const m=$('kbMsg');m.className='kb-msg show '+type;m.inn
 
 /* ---------- Render ---------- */
 function opRows(op){return state.kpis.filter(k=>matchOp(k.operator,op))}
-function filtered(){return opRows(state.op).filter(k=>state.cat==='TODAS'||k.category===state.cat)}
+function filtered(){return opRows(state.op).filter(k=>state.cat==='TODAS'||k.category===state.cat).map((k,i)=>[k,i]).sort((a,b)=>(isFocus(b[0])-isFocus(a[0]))||(a[1]-b[1])).map(x=>x[0])}
 function render(){
  const sel=state.op;
  const present=OPS.filter(([,full])=>!state.kpis.length||opRows(full).length);
@@ -758,7 +767,7 @@ function render(){
  hist();
 }
 function actBtn(k,s,i){if(s!=='bad')return '';return `<div class="kb-reason"><b>¿POR QUÉ SE LEVANTA EL 5 POR QUÉ?</b>${esc(why5Reason(k))}</div><button type="button" class="kb-act warn" data-act="why5" data-i="${i}"><span>🔍 HACER 5 POR QUÉ</span><small>IR A GESTIÓN →</small></button>`}
-function cards(list){return '<div class="kb-grid">'+list.map((k,i)=>{const s=status(k),c=current(k);return `<div class="kb-kpi ${s}"><div class="kb-kpi-top"><div><div class="kb-kpi-cat">${esc(k.category)} · ${esc(shortOp(k.operator))}</div><div class="kb-kpi-name">${esc(k.name)}</div></div><span class="kb-tag ${s}">${statusLabel(k,s)}</span></div><div class="kb-daily ${stv(k,k.daily)}"><small>DIARIO${k.dailyDate?' · '+esc(k.dailyDate):''}</small><b>${fmtV(k,k.daily)}</b></div><div class="kb-wm"><div class="${stv(k,k.weekly)}"><small>${esc(k.week||'SEMANAL')}</small><b>${fmtV(k,k.weekly)}</b></div><div class="${stv(k,k.monthly)}"><small>MENSUAL</small><b>${fmtV(k,k.monthly)}</b></div></div><div class="kb-kpi-meta"><span>Objetivo <b>${fmtV(k,k.target)}</b></span><span>Gatillo <b>${hasTrigger(k)?fmtV(k,k.trigger):'—'}${isCritical(k)?' · tarea crítica':''}</b></span><span>${lowerIsBetter(k)?'↓ menor es mejor':'↑ mayor es mejor'}</span></div>${actBtn(k,s,i)}${spark(k,i)}</div>`}).join('')+'</div>'}
+function cards(list){return '<div class="kb-grid">'+list.map((k,i)=>{const s=status(k),c=current(k);return `<div class="kb-kpi ${s}${isFocus(k)?' focus':''}">${isFocus(k)?'<div class="kb-focus">★ KPI FOCO DEL MES</div>':''}<div class="kb-kpi-top"><div><div class="kb-kpi-cat">${esc(k.category)} · ${esc(shortOp(k.operator))}</div><div class="kb-kpi-name">${esc(k.name)}</div></div><span class="kb-tag ${s}">${statusLabel(k,s)}</span></div><div class="kb-daily ${stv(k,k.daily)}"><small>DIARIO${k.dailyDate?' · '+esc(k.dailyDate):''}</small><b>${fmtV(k,k.daily)}</b></div><div class="kb-wm"><div class="${stv(k,k.weekly)}"><small>${esc(k.week||'SEMANAL')}</small><b>${fmtV(k,k.weekly)}</b></div><div class="${stv(k,k.monthly)}"><small>MENSUAL</small><b>${fmtV(k,k.monthly)}</b></div></div><div class="kb-kpi-meta"><span>Objetivo <b>${fmtV(k,k.target)}</b></span><span>Gatillo <b>${hasTrigger(k)?fmtV(k,k.trigger):'—'}${isCritical(k)?' · tarea crítica':''}</b></span><span>${lowerIsBetter(k)?'↓ menor es mejor':'↑ mayor es mejor'}</span></div>${actBtn(k,s,i)}${spark(k,i)}</div>`}).join('')+'</div>'}
 function spark(k,i){
  const pts=(k.series||[]).map((p,ix)=>({...p,ix})).filter(p=>num(p.v));
  if(pts.length<2)return '<div class="kb-spark-empty">Evolución diaria: sin datos suficientes</div>';
@@ -772,7 +781,7 @@ function spark(k,i){
  return `<div class="kb-spark" data-pts="${data}" data-name="${esc(k.name)}"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="Evolución diaria de ${esc(k.name)}">${tgt}<path d="${d}" fill="none" stroke="#16dcf7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" vector-effect="non-scaling-stroke"/><circle cx="${x(last.ix)}" cy="${y(last.v)}" r="4" fill="#16dcf7" stroke="#101b2e" stroke-width="2" vector-effect="non-scaling-stroke"/><circle class="kb-hover" r="4" fill="#fff" stroke="#16dcf7" stroke-width="2" style="display:none" vector-effect="non-scaling-stroke"/></svg></div>`}
 function matrix(list){
  const ops=[...new Set(list.map(k=>k.operator))],names=[];list.forEach(k=>{if(!names.find(n=>n.name===k.name))names.push(k)});
- return `<div class="kb-matrix-wrap"><table class="kb-matrix"><thead><tr><th>INDICADOR</th><th>OBJETIVO</th>${ops.map(o=>`<th>${esc(shortOp(o))}</th>`).join('')}</tr></thead><tbody>${names.map(n=>`<tr><td><small>${esc(n.category)}</small><b>${esc(n.name)}</b></td><td>${fmtV(n,n.target)}</td>${ops.map(o=>{const k=list.find(x=>x.operator===o&&x.name===n.name);if(!k)return '<td>—</td>';const s=status(k);const ix=state.shown.indexOf(k);const act=s==='bad'?'why5':'';return `<td title="${esc(shortOp(o)+' · '+k.name+' · '+statusLabel(k,s)+(act?' · '+why5Reason(k)+' Clic para hacer el 5 por qué.':''))}" ${act?`class="kb-td-act" data-act="${act}" data-i="${ix}"`:''}><span class="kb-cell"><i class="kb-dot ${s}"></i>${fmtV(k,current(k).v)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div><div class="kb-legend">${['ok','warn','bad','na'].map(s=>`<span class="kb-tag ${s}">${STATUS[s]}</span>`).join('')}</div>`}
+ return `<div class="kb-matrix-wrap"><table class="kb-matrix"><thead><tr><th>INDICADOR</th><th>OBJETIVO</th>${ops.map(o=>`<th>${esc(shortOp(o))}</th>`).join('')}</tr></thead><tbody>${names.map(n=>`<tr${isFocus(n)?' class="kb-focus-row"':''}><td><small>${esc(n.category)}${isFocus(n)?' · <span class="kb-focus-mini">★ KPI FOCO DEL MES</span>':''}</small><b>${esc(n.name)}</b></td><td>${fmtV(n,n.target)}</td>${ops.map(o=>{const k=list.find(x=>x.operator===o&&x.name===n.name);if(!k)return '<td>—</td>';const s=status(k);const ix=state.shown.indexOf(k);const act=s==='bad'?'why5':'';return `<td title="${esc(shortOp(o)+' · '+k.name+' · '+statusLabel(k,s)+(act?' · '+why5Reason(k)+' Clic para hacer el 5 por qué.':''))}" ${act?`class="kb-td-act" data-act="${act}" data-i="${ix}"`:''}><span class="kb-cell"><i class="kb-dot ${s}"></i>${fmtV(k,current(k).v)}</span></td>`}).join('')}</tr>`).join('')}</tbody></table></div><div class="kb-legend">${['ok','warn','bad','na'].map(s=>`<span class="kb-tag ${s}">${STATUS[s]}</span>`).join('')}</div>`}
 function bars(sel){
  const ops=[...new Set(state.kpis.map(k=>k.operator))];
  const rows=ops.map(o=>{const l=state.kpis.filter(k=>k.operator===o&&(state.cat==='TODAS'||k.category===state.cat)),st=l.map(status),m=st.filter(s=>s!=='na').length,ok=st.filter(s=>s==='ok').length;return{o,m,ok,t:l.length,p:m?ok/m:null}}).sort((a,b)=>(b.p??-1)-(a.p??-1));

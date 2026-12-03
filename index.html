@@ -1184,12 +1184,25 @@ function render(){
  }
  $('chkCard').querySelector('.ck-chart-title').textContent='NO OKS POR DÍA · '+MF[M3.indexOf(selM)];
  // panel lateral
- const v=tot(selM),isCur=selM===curM,ok=n(v)&&n(target)?(low?v<=target:v>=target):null,diff=n(v)&&n(target)?v-target:null;
- const lastDay=(typeof L!=='undefined'&&L.length)?L[L.length-1]:'';
- $('ckSide').innerHTML=`<small>TOTAL ${MF[M3.indexOf(selM)]}${lastDay?' · AL '+esc(lastDay):''}</small><b class="${ok===null?'':ok?'ok':'bad'}">${fmt(v)}</b><span>no oks · ${selOl?esc(h.shortOp(selOl)):'todos los OL'}</span>
- <div class="ck-tgt">TARGET <b>${fmt(target)}</b> <em>${low?'(máximo)':'(mínimo)'}</em></div>
- <span class="kb-tag ${ok===null?'na':ok?'ok':'bad'}">${ok===null?'– SIN DATO':ok?'✓ EN TARGET':'✕ FUERA DE TARGET'}</span>
- <p>${ok===null?'':diff===0?'Justo en el target.':(Math.abs(diff).toLocaleString('es-AR',{maximumFractionDigits:1})+' '+(diff>0?'por encima':'por debajo')+' del target'+(isCur?' en lo que va del mes.':'.'))}</p>`;
+ const v=tot(selM),isCur=selM===curM,lastDay=(typeof L!=='undefined'&&L.length)?L[L.length-1]:'';
+ // Mes en curso: se compara contra el ritmo esperado (target proporcional a los dias habiles lun-sab transcurridos)
+ const mIdx=M3.indexOf(selM),now=new Date(),yr=mIdx>now.getMonth()?now.getFullYear()-1:now.getFullYear();
+ const work=(a,b)=>{let c=0;for(let d=a;d<=b;d++){if(new Date(yr,mIdx,d).getDay()!==0)c++}return c};
+ const dim=new Date(yr,mIdx+1,0).getDate(),totalWd=work(1,dim);
+ const cut=lastDay?Math.min(dim,parseInt(lastDay,10)||dim):(isCur?Math.min(dim,now.getDate()):dim);
+ const elapsedWd=work(1,cut),inProgress=isCur&&cut<dim;
+ const expected=n(target)&&!low&&inProgress?Math.floor(target*elapsedWd/totalWd):null;
+ let st=null,tag='– SIN DATO',note='';
+ if(n(v)&&n(target)){
+  if(low){st=v<=target?'ok':'bad';tag=st==='ok'?'✓ EN TARGET':'✕ FUERA DE TARGET';const d=v-target;note=d===0?'Justo en el target.':Math.abs(d)+' '+(d>0?'por encima':'por debajo')+' del target.'}
+  else if(v>=target){st='ok';tag='✓ TARGET ALCANZADO';note=(v>target?(v-target)+' por encima del target':'Justo en el target')+(inProgress?' en lo que va del mes.':'.')}
+  else if(inProgress){st=v>=expected?'ok':'bad';tag=st==='ok'?'✓ EN CAMINO':'✕ POR DEBAJO DEL RITMO';note=`Ritmo esperado al ${esc(lastDay||String(cut).padStart(2,'0'))}: ${expected} de ${fmt(target)} (${elapsedWd} de ${totalWd} días hábiles). Faltan ${fmt(target-v)} para el target.`}
+  else{st='bad';tag='✕ NO SE LLEGÓ AL TARGET';note=(target-v===1?'Faltó 1':'Faltaron '+fmt(target-v))+' para el target.'}
+ }
+ $('ckSide').innerHTML=`<small>TOTAL ${MF[mIdx]}${lastDay?' · AL '+esc(lastDay):''}</small><b class="${st||''}">${fmt(v)}</b><span>no oks · ${selOl?esc(h.shortOp(selOl)):'todos los OL'}</span>
+ <div class="ck-tgt">TARGET <b>${fmt(target)}</b> <em>${low?'(máximo)':'(mínimo del mes)'}</em></div>
+ <span class="kb-tag ${st||'na'}">${tag}</span>
+ <p>${note}</p>`;
  $('ckSrc').textContent=data&&data.ts?'Fuente: planilla de indicadores · actualizada '+new Date(data.ts).toLocaleString('es-AR')+(rows.length>1?' · suma de '+rows.length+' OL':''):'';
 }
 $('ckMonth').addEventListener('change',e=>{selM=e.target.value;render()});

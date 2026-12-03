@@ -1176,10 +1176,15 @@ function render(){
   const W=680,Hh=240,P={l:30,r:10,t:22,b:30},mx=Math.max(1,...V.filter(n))*1.2,step=(W-P.l-P.r)/L.length,bw=Math.max(4,Math.min(22,step*0.62)),y=v=>P.t+(Hh-P.t-P.b)*(1-v/mx);
   const tk=[0,Math.round(mx/1.2/2),Math.round(mx/1.2)];let svg=`<svg viewBox="0 0 ${W} ${Hh}" role="img" aria-label="No oks por día">`;
   [...new Set(tk)].forEach(t=>{svg+=`<line x1="${P.l}" x2="${W-P.r}" y1="${y(t)}" y2="${y(t)}" stroke="#22344f"/><text x="${P.l-6}" y="${y(t)+4}" text-anchor="end" fill="#7f95b8" font-size="10">${t}</text>`});
-  const every=Math.ceil(L.length/16);
-  L.forEach((d,i)=>{const v=V[i],x=P.l+step*i+(step-bw)/2;if(n(v)&&v>0){const top=y(v),r=Math.min(4,bw/2);svg+=`<g><title>${esc(d)}: ${fmt(v)} no oks</title><rect x="${x-3}" y="${P.t}" width="${bw+6}" height="${Hh-P.t-P.b}" fill="transparent"/><path d="M${x},${y(0)} V${top+r} Q${x},${top} ${x+r},${top} H${x+bw-r} Q${x+bw},${top} ${x+bw},${top+r} V${y(0)} Z" fill="${i===L.length-1?'#16dcf7':'#2a8fae'}"/>${L.length<=20||i===L.length-1||v===Math.max(...V.filter(n))?`<text x="${x+bw/2}" y="${top-5}" text-anchor="middle" fill="#c8d6ee" font-size="10" font-weight="800">${fmt(v)}</text>`:''}</g>`}
-   else svg+=`<g><title>${esc(d)}: ${n(v)?'0 no oks':'sin dato'}</title><rect x="${x-3}" y="${P.t}" width="${bw+6}" height="${Hh-P.t-P.b}" fill="transparent"/>${n(v)?`<rect x="${x}" y="${y(0)-2}" width="${bw}" height="2" fill="#3d5577"/>`:''}</g>`;
-   if(i%every===0||i===L.length-1)svg+=`<text x="${x+bw/2}" y="${Hh-11}" text-anchor="middle" fill="${i===L.length-1?'#16dcf7':'#7f95b8'}" font-size="10" font-weight="${i===L.length-1?900:600}">${esc(String(d).slice(0,5))}</text>`});
+  const every=Math.ceil(L.length/16),cx=i=>P.l+step*i+step/2,maxV=Math.max(...V.filter(n));
+  // linea de evolucion diaria (se corta donde no hay dato)
+  let d='',pen=false;V.forEach((v,i)=>{if(n(v)){d+=(pen?'L':'M')+cx(i).toFixed(1)+' '+y(v).toFixed(1)+' ';pen=true}else pen=false});
+  svg+=`<path d="${d}" fill="none" stroke="#16dcf7" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+  L.forEach((dl,i)=>{const v=V[i],x=cx(i),last=i===L.length-1;
+   svg+=`<g><title>${esc(dl)}: ${n(v)?fmt(v)+' no oks':'sin dato'}</title><rect x="${x-step/2}" y="${P.t}" width="${step}" height="${Hh-P.t-P.b}" fill="transparent"/>`;
+   if(n(v)){svg+=`<circle cx="${x}" cy="${y(v)}" r="${last?5:3.5}" fill="${last?'#16dcf7':'#101b2e'}" stroke="#16dcf7" stroke-width="2"/>`;if(L.length<=20||last||v===maxV)svg+=`<text x="${x}" y="${y(v)-9}" text-anchor="middle" fill="#c8d6ee" font-size="10" font-weight="800">${fmt(v)}</text>`}
+   svg+='</g>';
+   if(i%every===0||last)svg+=`<text x="${x}" y="${Hh-11}" text-anchor="middle" fill="${last?'#16dcf7':'#7f95b8'}" font-size="10" font-weight="${last?900:600}">${esc(String(dl).slice(0,5))}</text>`});
   $('ckChart').innerHTML=svg+'</svg>';
  }
  $('chkCard').querySelector('.ck-chart-title').textContent='NO OKS POR DÍA · '+MF[M3.indexOf(selM)];

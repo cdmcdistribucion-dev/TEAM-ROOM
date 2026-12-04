@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-03",
-  "actualizado": "2026-12-03T04:55:00-03:00",
+  "fecha": "2026-12-04",
+  "actualizado": "2026-12-04T04:55:00-03:00",
   "nivel": "medio",
-  "resumen": "Sigue el corte total de Murguiondo entre Zelarrayán y la colectora Norte de Dellepiane (Villa Lugano) por obras pluviales, hasta el 14/12. No hay marchas, piquetes ni accidentes relevantes informados en CABA para esta mañana; la CGT solo se reúne hoy para fijar la fecha de un paro previsto entre el 17 y el 20 de diciembre.",
+  "resumen": "Sin marchas, piquetes ni accidentes relevantes informados en CABA para esta mañana. Sigue cortada Murguiondo entre Zelarrayán y la colectora Norte de Dellepiane (Villa Lugano) por obras hasta el 14/12, y esta noche desde las 23:30 habrá corte total de la avenida Lugones entre Udaondo y Ombúes (desvío por Av. del Libertador) hasta las 8 del sábado.",
   "items": [
-    {"titulo": "Murguiondo sigue cortada totalmente entre Zelarrayán y la colectora Norte de Dellepiane por obras, hasta el 14 de diciembre", "zona": "Villa Lugano - Murguiondo entre Zelarrayán y colectora Dellepiane Norte", "tipo": "obra", "fuente": "Infobae", "url": "https://www.infobae.com/sociedad/2026/11/28/las-autopistas-lugones-y-dellepiane-sufriran-cortes-y-restricciones-hasta-el-lunes-los-horarios-y-tramos-afectados/"},
-    {"titulo": "La CGT define hoy la fecha de un cese de actividades de hasta cuatro horas, previsto entre el 17 y el 20 de diciembre (sin movilización hoy)", "zona": "CABA - sin afectación hoy", "tipo": "marcha", "fuente": "El Destape", "url": "https://www.eldestapeweb.com/politica/cgt-define-miniparo-marcha-antes-fin-ano-2026121191846"}
+    {"titulo": "Murguiondo sigue cortada totalmente entre Zelarrayán y la colectora Norte de Dellepiane por obras, hasta el 14 de diciembre", "zona": "Villa Lugano - Murguiondo entre Zelarrayán y colectora Dellepiane Norte", "tipo": "obra", "fuente": "Crónica", "url": "https://www.cronica.com.ar/sociedad/hasta-que-dia-seguira-el-corte-de-las-autopistas-lugones-y-dellepiane-en-buenos-aires/"},
+    {"titulo": "Corte total nocturno de la Lugones por obras del Paso Bajo Nivel Pampa: hoy desde las 23:30 hasta el sábado 8:00 (cortes y restricciones hasta el martes 8)", "zona": "Av. Lugones entre Udaondo y Ombúes - desvío por Av. del Libertador", "tipo": "obra", "fuente": "Ámbito", "url": "https://www.ambito.com/informacion-general/cortes-nocturnos-la-avenida-lugones-como-seran-las-restricciones-este-fin-semana-largo-n6352364"}
   ]
 }

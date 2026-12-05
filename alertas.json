@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-04",
-  "actualizado": "2026-12-04T04:55:00-03:00",
-  "nivel": "medio",
-  "resumen": "Sin marchas, piquetes ni accidentes relevantes informados en CABA para esta mañana. Sigue cortada Murguiondo entre Zelarrayán y la colectora Norte de Dellepiane (Villa Lugano) por obras hasta el 14/12, y esta noche desde las 23:30 habrá corte total de la avenida Lugones entre Udaondo y Ombúes (desvío por Av. del Libertador) hasta las 8 del sábado.",
+  "fecha": "2026-12-05",
+  "actualizado": "2026-12-05T04:55:00-03:00",
+  "nivel": "alto",
+  "resumen": "Av. Lugones cerrada totalmente entre Udaondo y Ombúes hasta las 8:00 de hoy por obras (también la rama del puente Labruna hacia Lugones); después, carriles restringidos a la altura de Pampa hasta las 23:00. Desvío por Av. del Libertador retomando Lugones-Illia por Ombúes o Dorrego; enlace General Paz-Lugones abierto con posibles demoras. Sin marchas ni accidentes relevantes informados en CABA para esta mañana.",
   "items": [
-    {"titulo": "Murguiondo sigue cortada totalmente entre Zelarrayán y la colectora Norte de Dellepiane por obras, hasta el 14 de diciembre", "zona": "Villa Lugano - Murguiondo entre Zelarrayán y colectora Dellepiane Norte", "tipo": "obra", "fuente": "Crónica", "url": "https://www.cronica.com.ar/sociedad/hasta-que-dia-seguira-el-corte-de-las-autopistas-lugones-y-dellepiane-en-buenos-aires/"},
-    {"titulo": "Corte total nocturno de la Lugones por obras del Paso Bajo Nivel Pampa: hoy desde las 23:30 hasta el sábado 8:00 (cortes y restricciones hasta el martes 8)", "zona": "Av. Lugones entre Udaondo y Ombúes - desvío por Av. del Libertador", "tipo": "obra", "fuente": "Ámbito", "url": "https://www.ambito.com/informacion-general/cortes-nocturnos-la-avenida-lugones-como-seran-las-restricciones-este-fin-semana-largo-n6352364"}
+    {"titulo": "Cortes en Lugones del 4 al 8 de diciembre: cierre total nocturno hasta las 8:00 y restricciones de carriles de día", "zona": "Av. Lugones entre Udaondo y Ombúes (Núñez/Belgrano)", "tipo": "obra", "fuente": "Perfil", "url": "https://www.perfil.com/actualidad/cortes-en-la-avenida-lugones-durante-el-fin-de-semana-largo-cuando-y-donde-habra-restricciones-aIY9l2s3cnPG"},
+    {"titulo": "Cortes en Lugones: horarios y desvíos (Libertador, accesos Ombúes/Dorrego; rama del puente Labruna cerrada)", "zona": "Lugones / Puente Labruna / Libertador", "tipo": "corte", "fuente": "Norte Informa", "url": "https://norteinforma.com.ar/cortes-lugones-horarios-desvios-4-8-diciembre-2026/"}
   ]
 }

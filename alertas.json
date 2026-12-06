@@ -1,10 +1,11 @@
 {
-  "fecha": "2026-12-05",
-  "actualizado": "2026-12-05T04:55:00-03:00",
+  "fecha": "2026-12-06",
+  "actualizado": "2026-12-06T04:46:00-03:00",
   "nivel": "alto",
-  "resumen": "Av. Lugones cerrada totalmente entre Udaondo y Ombúes hasta las 8:00 de hoy por obras (también la rama del puente Labruna hacia Lugones); después, carriles restringidos a la altura de Pampa hasta las 23:00. Desvío por Av. del Libertador retomando Lugones-Illia por Ombúes o Dorrego; enlace General Paz-Lugones abierto con posibles demoras. Sin marchas ni accidentes relevantes informados en CABA para esta mañana.",
+  "resumen": "Av. Lugones cerrada totalmente entre Udaondo y Ombúes hasta las 8:00 de hoy por obras (también la rama del puente Labruna hacia Lugones); de 8 a 18 h, 3 carriles izquierdos restringidos a la altura de Pampa, y nuevo cierre total desde las 23:30 hasta las 10:00 del lunes. Desvío por Av. del Libertador retomando Lugones-Illia por Ombúes o Dorrego; enlace General Paz-Lugones abierto con posibles demoras. Posibles chaparrones aislados en la madrugada; sin marchas ni accidentes relevantes informados en CABA para esta mañana.",
   "items": [
-    {"titulo": "Cortes en Lugones del 4 al 8 de diciembre: cierre total nocturno hasta las 8:00 y restricciones de carriles de día", "zona": "Av. Lugones entre Udaondo y Ombúes (Núñez/Belgrano)", "tipo": "obra", "fuente": "Perfil", "url": "https://www.perfil.com/actualidad/cortes-en-la-avenida-lugones-durante-el-fin-de-semana-largo-cuando-y-donde-habra-restricciones-aIY9l2s3cnPG"},
-    {"titulo": "Cortes en Lugones: horarios y desvíos (Libertador, accesos Ombúes/Dorrego; rama del puente Labruna cerrada)", "zona": "Lugones / Puente Labruna / Libertador", "tipo": "corte", "fuente": "Norte Informa", "url": "https://norteinforma.com.ar/cortes-lugones-horarios-desvios-4-8-diciembre-2026/"}
+    {"titulo": "Cortes al tránsito por obras en Anillo La Pampa: cierre total de Lugones hasta las 8:00 y restricciones de carriles", "zona": "Av. Lugones entre Udaondo y Ombúes (Núñez/Belgrano)", "tipo": "obra", "fuente": "Gobierno de la Ciudad de Buenos Aires", "url": "https://buenosaires.gob.ar/noticias/cortes-al-transito-por-obras-en-anillo-la-pampa-0"},
+    {"titulo": "Fin de semana largo: cortes en Lugones y restricción de camiones en rutas hacia la Costa (regreso a CABA el martes 8 de 14 a 23:59)", "zona": "Lugones / Autopista Buenos Aires-La Plata", "tipo": "corte", "fuente": "Diario Anticipos", "url": "https://diarioanticipos.com/2026/12/05/fin-de-semana-largo-restringen-el-paso-de-camiones-hacia-la-costa-y-habra-cortes-en-lugones/"},
+    {"titulo": "Pronóstico: chaparrones posibles en la madrugada (10-40%), mejora por la mañana y tormentas hacia la noche", "zona": "CABA", "tipo": "clima", "fuente": "Canal 26", "url": "https://www.canal26.com/clima/2026/12/06/las-tormentas-volveran-a-buenos-aires-pero-el-calor-llego-para-quedarse-cuando-llueve-y-como-seguira-el-clima-esta-semana/"}
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "fecha": "2026-12-07",
-  "actualizado": "2026-12-07T04:52:00-03:00",
-  "nivel": "alto",
-  "resumen": "Av. Lugones cerrada totalmente entre Udaondo y Ombúes hasta las 10:00 de hoy por obras del Anillo La Pampa (también la rama del puente Labruna hacia Lugones); desde las 10:00, 3 carriles izquierdos restringidos a la altura de Pampa y nuevo corte total desde las 23:30 hasta las 10:00 del martes. Desvío por Av. del Libertador retomando Lugones-Illia por Ombúes o Dorrego; enlace General Paz-Lugones abierto con demoras cerca de Udaondo. Hoy es día no laborable (martes 8 feriado); sin marchas ni accidentes relevantes informados en CABA para esta mañana.",
+  "fecha": "2026-12-08",
+  "actualizado": "2026-12-08T04:55:00-03:00",
+  "nivel": "medio",
+  "resumen": "Feriado (8/12): sin cortes ni accidentes relevantes informados en CABA para esta mañana; Av. Lugones quedó totalmente habilitada (se canceló el corte nocturno hasta las 10:00). Ojo a la vuelta: de 14:00 a 23:59 rige restricción para camiones de más de 7 t en la Autopista Buenos Aires–La Plata sentido CABA. Mañana miércoles 9, marcha de jubilados a las 12:00 en ANSES (Av. Córdoba 720) hacia el Congreso.",
   "items": [
-    {"titulo": "Cortes en Lugones durante el fin de semana largo: corte total hasta las 10:00 del lunes y restricción de 3 carriles en Pampa", "zona": "Av. Lugones entre Udaondo y Ombúes (Belgrano/Palermo)", "tipo": "obra", "fuente": "Minuto Uno", "url": "https://www.minutouno.com/sociedad/cortes-la-autopista-lugones-todo-el-fin-semana-largo-horarios-carriles-cerrados-y-desvios-n6352873"},
-    {"titulo": "Cortes al tránsito por obras en Anillo La Pampa", "zona": "Av. Lugones / Pampa", "tipo": "obra", "fuente": "Gobierno de la Ciudad de Buenos Aires", "url": "https://buenosaires.gob.ar/noticias/cortes-al-transito-por-obras-en-anillo-la-pampa-0"},
-    {"titulo": "Lunes 7 de diciembre: día no laborable con fines turísticos; martes 8 feriado nacional", "zona": "CABA", "tipo": "corte", "fuente": "La Nación", "url": "https://www.lanacion.com.ar/feriados/2026/es-feriado-manana-lunes-7-de-diciembre-en-la-argentina-nid06122026/"}
+    {"titulo": "Restricción de tránsito pesado (>7 t) sentido CABA de 14:00 a 23:59 por el feriado", "zona": "Autopista Buenos Aires–La Plata (acceso sur a CABA)", "tipo": "corte", "fuente": "Pilar de Todos (Vialidad PBA)", "url": "https://pilardetodos.com.ar/secciones/noticias/sociedad/habra-restriccion-de-transito-pesado-por-el-feriado-del-8-de-diciembre"},
+    {"titulo": "La avenida Lugones quedó habilitada: se cancelaron los cortes previstos hasta las 10 del martes", "zona": "Av. Lugones entre Udaondo y Ombúes (Belgrano/Palermo)", "tipo": "obra", "fuente": "Ámbito", "url": "https://www.ambito.com/informacion-general/transito-la-avenida-lugones-el-cronograma-restricciones-este-lunes-7-y-martes-8-diciembre-y-cuando-se-normalizara-la-circulacion-n6353288"},
+    {"titulo": "Jubilados marchan el miércoles 9 a las 12:00 frente a ANSES y luego al Congreso", "zona": "Av. Córdoba 720 / Congreso", "tipo": "marcha", "fuente": "Infobae", "url": "https://www.infobae.com/politica/2026/12/08/jubilados-vuelven-a-marchar-frente-a-anses-contra-el-vaciamiento-del-fondo-de-garantia-de-sustentabilidad/"}
   ]
 }

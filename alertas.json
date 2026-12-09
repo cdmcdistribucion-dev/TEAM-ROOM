@@ -1,11 +1,9 @@
 {
-  "fecha": "2026-12-08",
-  "actualizado": "2026-12-08T04:55:00-03:00",
+  "fecha": "2026-12-09",
+  "actualizado": "2026-12-09T04:50:00-03:00",
   "nivel": "medio",
-  "resumen": "Feriado (8/12): sin cortes ni accidentes relevantes informados en CABA para esta mañana; Av. Lugones quedó totalmente habilitada (se canceló el corte nocturno hasta las 10:00). Ojo a la vuelta: de 14:00 a 23:59 rige restricción para camiones de más de 7 t en la Autopista Buenos Aires–La Plata sentido CABA. Mañana miércoles 9, marcha de jubilados a las 12:00 en ANSES (Av. Córdoba 720) hacia el Congreso.",
+  "resumen": "Sin cortes ni accidentes relevantes informados en CABA para la salida de esta mañana; Av. Lugones ya está habilitada tras las obras. Desde las 12 h hay marcha de jubilados frente a ANSES (Av. Córdoba 720) que luego sigue hacia el Congreso: evitar Microcentro y la zona del Congreso por la tarde.",
   "items": [
-    {"titulo": "Restricción de tránsito pesado (>7 t) sentido CABA de 14:00 a 23:59 por el feriado", "zona": "Autopista Buenos Aires–La Plata (acceso sur a CABA)", "tipo": "corte", "fuente": "Pilar de Todos (Vialidad PBA)", "url": "https://pilardetodos.com.ar/secciones/noticias/sociedad/habra-restriccion-de-transito-pesado-por-el-feriado-del-8-de-diciembre"},
-    {"titulo": "La avenida Lugones quedó habilitada: se cancelaron los cortes previstos hasta las 10 del martes", "zona": "Av. Lugones entre Udaondo y Ombúes (Belgrano/Palermo)", "tipo": "obra", "fuente": "Ámbito", "url": "https://www.ambito.com/informacion-general/transito-la-avenida-lugones-el-cronograma-restricciones-este-lunes-7-y-martes-8-diciembre-y-cuando-se-normalizara-la-circulacion-n6353288"},
-    {"titulo": "Jubilados marchan el miércoles 9 a las 12:00 frente a ANSES y luego al Congreso", "zona": "Av. Córdoba 720 / Congreso", "tipo": "marcha", "fuente": "Infobae", "url": "https://www.infobae.com/politica/2026/12/08/jubilados-vuelven-a-marchar-frente-a-anses-contra-el-vaciamiento-del-fondo-de-garantia-de-sustentabilidad/"}
+    {"titulo": "Marcha de jubilados frente a ANSES y hacia el Congreso (concentración 12 h)", "zona": "Av. Córdoba 720 (San Nicolás) y Congreso", "tipo": "marcha", "fuente": "Infobae", "url": "https://www.infobae.com/politica/2026/12/08/jubilados-vuelven-a-marchar-frente-a-anses-contra-el-vaciamiento-del-fondo-de-garantia-de-sustentabilidad/"}
   ]
 }

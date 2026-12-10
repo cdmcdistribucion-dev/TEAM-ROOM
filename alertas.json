@@ -1,9 +1,10 @@
 {
-  "fecha": "2026-12-09",
-  "actualizado": "2026-12-09T04:50:00-03:00",
+  "fecha": "2026-12-10",
+  "actualizado": "2026-12-10T04:47:00-03:00",
   "nivel": "medio",
-  "resumen": "Sin cortes ni accidentes relevantes informados en CABA para la salida de esta mañana; Av. Lugones ya está habilitada tras las obras. Desde las 12 h hay marcha de jubilados frente a ANSES (Av. Córdoba 720) que luego sigue hacia el Congreso: evitar Microcentro y la zona del Congreso por la tarde.",
+  "resumen": "Sin cortes ni accidentes relevantes informados en CABA para esta mañana, pero rige alerta naranja del SMN por lluvias fuertes (60 a 120 mm) hasta las 5:59 y alerta amarilla por viento (ráfagas de hasta 75 km/h) en la madrugada: puede haber calles anegadas y árboles caídos en zonas bajas al salir a ruta, circular con precaución.",
   "items": [
-    {"titulo": "Marcha de jubilados frente a ANSES y hacia el Congreso (concentración 12 h)", "zona": "Av. Córdoba 720 (San Nicolás) y Congreso", "tipo": "marcha", "fuente": "Infobae", "url": "https://www.infobae.com/politica/2026/12/08/jubilados-vuelven-a-marchar-frente-a-anses-contra-el-vaciamiento-del-fondo-de-garantia-de-sustentabilidad/"}
+    {"titulo": "Alerta naranja por lluvias en CABA hasta las 5:59 del jueves (60 a 120 mm)", "zona": "Toda la Ciudad y conurbano", "tipo": "clima", "fuente": "Canal 26", "url": "https://www.canal26.com/clima/2026/12/09/diluvio-en-buenos-aires-el-smn-emitio-una-alerta-naranja-y-podrian-caer-hasta-120-litros-de-agua-por-metro-cuadrado/"},
+    {"titulo": "Posibles anegamientos temporarios en sectores vulnerables y viento con ráfagas de hasta 75 km/h en la madrugada", "zona": "CABA, zonas bajas", "tipo": "clima", "fuente": "Ámbito", "url": "https://www.ambito.com/informacion-general/alerta-amarilla-y-naranja-buenos-aires-cuando-llegan-las-tormentas-n6354124"}
   ]
 }

@@ -1,10 +1,10 @@
 {
-  "fecha": "2026-12-10",
-  "actualizado": "2026-12-10T04:47:00-03:00",
+  "fecha": "2026-12-11",
+  "actualizado": "2026-12-11T04:55:00-03:00",
   "nivel": "medio",
-  "resumen": "Sin cortes ni accidentes relevantes informados en CABA para esta mañana, pero rige alerta naranja del SMN por lluvias fuertes (60 a 120 mm) hasta las 5:59 y alerta amarilla por viento (ráfagas de hasta 75 km/h) en la madrugada: puede haber calles anegadas y árboles caídos en zonas bajas al salir a ruta, circular con precaución.",
+  "resumen": "Sin cortes ni accidentes relevantes informados en CABA para la salida de la mañana y sin lluvias previstas. Por el recital de Maná en River (Núñez) hay cortes desde las 11 en el perímetro Libertador–Udaondo–Figueroa Alcorta–Monroe y, de 13 a 2, corte total de Figueroa Alcorta (Udaondo–Monroe), Udaondo (Libertador–Cantilo) y Puente Labruna: evitar la zona por la tarde.",
   "items": [
-    {"titulo": "Alerta naranja por lluvias en CABA hasta las 5:59 del jueves (60 a 120 mm)", "zona": "Toda la Ciudad y conurbano", "tipo": "clima", "fuente": "Canal 26", "url": "https://www.canal26.com/clima/2026/12/09/diluvio-en-buenos-aires-el-smn-emitio-una-alerta-naranja-y-podrian-caer-hasta-120-litros-de-agua-por-metro-cuadrado/"},
-    {"titulo": "Posibles anegamientos temporarios en sectores vulnerables y viento con ráfagas de hasta 75 km/h en la madrugada", "zona": "CABA, zonas bajas", "tipo": "clima", "fuente": "Ámbito", "url": "https://www.ambito.com/informacion-general/alerta-amarilla-y-naranja-buenos-aires-cuando-llegan-las-tormentas-n6354124"}
+    {"titulo": "Recital de Maná en River: cortes de calles y restricciones el viernes 11 desde las 11 y totales de 13 a 2", "zona": "Núñez: Figueroa Alcorta, Udaondo, Campos Salles, Tte. Ricchieri, Puente Labruna", "tipo": "corte", "fuente": "Prensa Libre", "url": "https://prensalibreonline.com.ar/buenos-aires/mana-en-river-cortes-de-calles-y-restricciones-de-transito-el-jueves-10"},
+    {"titulo": "Pronóstico para el viernes: nublado, sin lluvias durante la jornada", "zona": "Toda la Ciudad", "tipo": "clima", "fuente": "La Nación", "url": "https://www.lanacion.com.ar/clima/buenos-aires/ciudad-de-buenos-aires/clima-en-ciudad-autonoma-de-buenos-aires-hoy-cual-es-el-pronostico-del-tiempo-para-el-11-de-nid10122026/"}
   ]
 }

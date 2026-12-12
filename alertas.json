@@ -1,10 +1,11 @@
 {
-  "fecha": "2026-12-11",
-  "actualizado": "2026-12-11T04:55:00-03:00",
-  "nivel": "medio",
-  "resumen": "Sin cortes ni accidentes relevantes informados en CABA para la salida de la mañana y sin lluvias previstas. Por el recital de Maná en River (Núñez) hay cortes desde las 11 en el perímetro Libertador–Udaondo–Figueroa Alcorta–Monroe y, de 13 a 2, corte total de Figueroa Alcorta (Udaondo–Monroe), Udaondo (Libertador–Cantilo) y Puente Labruna: evitar la zona por la tarde.",
+  "fecha": "2026-12-12",
+  "actualizado": "2026-12-12T04:47:00-03:00",
+  "nivel": "alto",
+  "resumen": "Por obras del Anillo La Pampa (AUSA) hay corte total hasta las 8:00 en la Autopista Illia sentido Provincia, un tramo de Av. Cantilo y el Paseo del Bajo sentido norte (Retiro); de 8 a 14 h sigue con 2 carriles restringidos a la altura de La Pampa. Camiones: desvío por Costanera, Güiraldes y Cantilo. Además, salidas de Lugones y Cantilo hacia Udaondo cerradas hoy por recitales en River.",
   "items": [
-    {"titulo": "Recital de Maná en River: cortes de calles y restricciones el viernes 11 desde las 11 y totales de 13 a 2", "zona": "Núñez: Figueroa Alcorta, Udaondo, Campos Salles, Tte. Ricchieri, Puente Labruna", "tipo": "corte", "fuente": "Prensa Libre", "url": "https://prensalibreonline.com.ar/buenos-aires/mana-en-river-cortes-de-calles-y-restricciones-de-transito-el-jueves-10"},
-    {"titulo": "Pronóstico para el viernes: nublado, sin lluvias durante la jornada", "zona": "Toda la Ciudad", "tipo": "clima", "fuente": "La Nación", "url": "https://www.lanacion.com.ar/clima/buenos-aires/ciudad-de-buenos-aires/clima-en-ciudad-autonoma-de-buenos-aires-hoy-cual-es-el-pronostico-del-tiempo-para-el-11-de-nid10122026/"}
+    {"titulo": "Anillo La Pampa: corte total de Illia, Cantilo y Paseo del Bajo hasta las 8 y parcial de 8 a 14", "zona": "Autopista Illia / Paseo del Bajo / Av. Cantilo (Retiro - Aeroparque)", "tipo": "obra", "fuente": "Ámbito", "url": "https://www.ambito.com/informacion-general/anillo-la-pampa-habra-cortes-nocturnos-la-autopista-illia-cantilo-y-paseo-del-el-fin-semana-n6354789"},
+    {"titulo": "Cortes de tránsito en CABA este fin de semana: calles y autopistas cerradas y desvíos", "zona": "Illia, Paseo del Bajo, Cantilo; desvío camiones por Costanera y Güiraldes", "tipo": "corte", "fuente": "Noticias D", "url": "https://noticiasd.com/argentina/caba/cortes-de-transito-en-caba-este-fin-de-semana-que-calles-y-autopistas-estaran-cerradas-y-cuales-son-los-desvios-201347930"},
+    {"titulo": "Salidas de Lugones y Cantilo hacia Udaondo cerradas viernes y sábado por recitales en River", "zona": "Lugones / Cantilo - Av. Udaondo (Núñez)", "tipo": "corte", "fuente": "La Nación", "url": "https://www.lanacion.com.ar/sociedad/volco-un-camion-sobre-avenida-sarmiento-y-genero-demoras-de-transito-hacia-aeroparque-nid11122026/"}
   ]
 }
